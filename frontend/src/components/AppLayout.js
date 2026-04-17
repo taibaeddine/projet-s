@@ -1,39 +1,48 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import client from '../api/client';
+import AppSidebar from './AppSidebar';
 import { useAuth } from '../hooks/useAuth';
 
 function AppLayout({ children }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [recentRoadmaps, setRecentRoadmaps] = useState([]);
 
   async function handleLogout() {
     await logout();
     navigate('/login');
   }
 
+  useEffect(() => {
+    let isMounted = true;
+
+    async function loadRecentRoadmaps() {
+      try {
+        const { data } = await client.get('/roadmaps');
+
+        if (isMounted) {
+          setRecentRoadmaps(data.roadmaps.slice(0, 6));
+        }
+      } catch (error) {
+        if (isMounted) {
+          setRecentRoadmaps([]);
+        }
+      }
+    }
+
+    loadRecentRoadmaps();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [location.pathname]);
+
   return (
-    <div className="page-shell">
-      <div className="layout">
-        <header className="auth-card layout-header">
-          <div className="layout-brand">
-            <span className="brand-tag">Learning Planner</span>
-            <h1>
-              <Link to="/dashboard">AI Learning Roadmap Generator</Link>
-            </h1>
-            <p>Turn a topic into a practical step-by-step learning path.</p>
-          </div>
-
-          <div className="layout-meta">
-            <strong>{user?.name}</strong>
-            <span>{user?.email}</span>
-            <span>Role: {user?.role}</span>
-            <button className="button-secondary" onClick={handleLogout} type="button">
-              Logout
-            </button>
-          </div>
-        </header>
-
-        {children}
-      </div>
+    <div className="app-shell">
+      <AppSidebar onLogout={handleLogout} recentRoadmaps={recentRoadmaps} user={user} />
+      <main className="app-main">{children}</main>
     </div>
   );
 }

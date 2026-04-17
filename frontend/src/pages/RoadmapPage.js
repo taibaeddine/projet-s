@@ -9,6 +9,10 @@ function RoadmapPage() {
   const [updatingStepId, setUpdatingStepId] = useState(null);
   const [error, setError] = useState('');
 
+  function buildOverview(title) {
+    return `This guided plan takes you through the fundamentals, hands-on practice, and a portfolio-ready outcome for ${title}.`;
+  }
+
   useEffect(() => {
     async function fetchRoadmap() {
       try {
@@ -58,43 +62,78 @@ function RoadmapPage() {
   }
 
   const completedCount = roadmap.steps.filter((step) => step.completed).length;
+  const progress = roadmap.steps.length === 0 ? 0 : Math.round((completedCount / roadmap.steps.length) * 100);
 
   return (
-    <section className="content-card">
-      <Link className="roadmap-back" to="/dashboard">
-        Back to dashboard
-      </Link>
-
-      <div className="roadmap-header">
-        <div>
-          <h1>{roadmap.title}</h1>
-          <p>{completedCount} of {roadmap.steps.length} steps completed</p>
+    <section className="roadmap-page">
+      <div className="roadmap-canvas">
+        <div className="roadmap-topbar">
+          <Link className="roadmap-back" to="/dashboard">
+            Back to AI Tutor
+          </Link>
+          <Link className="button-secondary roadmap-action" to="/dashboard">
+            Create another roadmap
+          </Link>
         </div>
-      </div>
 
-      {error ? <div className="status-banner error">{error}</div> : null}
+        <div className="roadmap-hero">
+          <span className="assistant-eyebrow">Generated Roadmap</span>
+          <h1>{roadmap.title}</h1>
+          <p>{buildOverview(roadmap.title)}</p>
+        </div>
 
-      <div className="step-list">
-        {roadmap.steps.map((step, index) => (
-          <div className="step-item" key={step.id}>
-            <label className="step-checkbox" htmlFor={`step-${step.id}`}>
-              <input
-                checked={step.completed}
-                disabled={updatingStepId === step.id}
-                id={`step-${step.id}`}
-                onChange={() => toggleStep(step)}
-                type="checkbox"
-              />
-            </label>
-
-            <div className={`step-content ${step.completed ? 'completed' : ''}`}>
-              <strong>Step {index + 1}: {step.title}</strong>
-              <span>
-                {step.completed ? 'Completed' : updatingStepId === step.id ? 'Saving...' : 'Not completed yet'}
-              </span>
-            </div>
+        <div className="roadmap-stats">
+          <div className="stat-card">
+            <span>Progress</span>
+            <strong>{progress}%</strong>
           </div>
-        ))}
+          <div className="stat-card">
+            <span>Completed</span>
+            <strong>{completedCount} / {roadmap.steps.length}</strong>
+          </div>
+          <div className="stat-card">
+            <span>Focus</span>
+            <strong>Foundations to projects</strong>
+          </div>
+        </div>
+
+        {error ? <div className="status-banner error">{error}</div> : null}
+
+        <div className="timeline-list">
+          {roadmap.steps.map((step, index) => (
+            <div className="timeline-step" key={step.id}>
+              <div className={`timeline-marker ${step.completed ? 'completed' : ''}`}>
+                {index + 1}
+              </div>
+
+              <div className="timeline-card">
+                <div className="timeline-card-head">
+                  <div className={`step-content ${step.completed ? 'completed' : ''}`}>
+                    <strong>{step.title}</strong>
+                    <span>
+                      {step.completed
+                        ? 'Completed'
+                        : updatingStepId === step.id
+                          ? 'Saving progress...'
+                          : 'Mark complete when you finish this milestone'}
+                    </span>
+                  </div>
+
+                  <label className="step-checkbox modern" htmlFor={`step-${step.id}`}>
+                    <input
+                      checked={step.completed}
+                      disabled={updatingStepId === step.id}
+                      id={`step-${step.id}`}
+                      onChange={() => toggleStep(step)}
+                      type="checkbox"
+                    />
+                    <span>{step.completed ? 'Done' : 'Mark done'}</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

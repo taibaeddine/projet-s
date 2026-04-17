@@ -1,15 +1,17 @@
 :root {
-  --color-ink: #163047;
-  --color-accent: #b5622e;
-  --color-accent-soft: #e8b48f;
-  --color-bg: #f4efe6;
-  --color-panel: rgba(255, 255, 255, 0.86);
-  --color-border: rgba(22, 48, 71, 0.12);
-  --color-text: #17324a;
-  --color-muted: #526779;
+  --color-ink: #111111;
+  --color-accent: #eef1f6;
+  --color-accent-dark: #171a21;
+  --color-app-bg: #eef1f4;
+  --color-bg: #f5f6f8;
+  --color-panel: rgba(255, 255, 255, 0.88);
+  --color-border: rgba(18, 24, 38, 0.08);
+  --color-border-strong: rgba(18, 24, 38, 0.12);
+  --color-text: #1a2533;
+  --color-muted: #667286;
   --color-success: #1d7d55;
-  --shadow-card: 0 20px 45px rgba(22, 48, 71, 0.12);
-  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  --shadow-card: 0 20px 45px rgba(18, 24, 38, 0.08);
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
 }
 
 * {
@@ -19,9 +21,7 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(circle at top left, rgba(232, 180, 143, 0.42), transparent 30%),
-    linear-gradient(180deg, #faf6ef 0%, var(--color-bg) 52%, #efe6d6 100%);
+  background: linear-gradient(180deg, #f6f7f9 0%, #edf0f4 100%);
   color: var(--color-text);
 }
 
