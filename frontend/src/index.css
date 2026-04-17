@@ -1,0 +1,36 @@
+:root {
+  --color-ink: #163047;
+  --color-accent: #b5622e;
+  --color-accent-soft: #e8b48f;
+  --color-bg: #f4efe6;
+  --color-panel: rgba(255, 255, 255, 0.86);
+  --color-border: rgba(22, 48, 71, 0.12);
+  --color-text: #17324a;
+  --color-muted: #526779;
+  --color-success: #1d7d55;
+  --shadow-card: 0 20px 45px rgba(22, 48, 71, 0.12);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(232, 180, 143, 0.42), transparent 30%),
+    linear-gradient(180deg, #faf6ef 0%, var(--color-bg) 52%, #efe6d6 100%);
+  color: var(--color-text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}

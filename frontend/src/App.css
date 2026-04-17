@@ -1,0 +1,304 @@
+.page-shell {
+  min-height: 100vh;
+  padding: 32px 18px 56px;
+}
+
+.auth-page {
+  display: grid;
+  place-items: center;
+}
+
+.auth-card,
+.content-card,
+.list-card {
+  width: min(100%, 1120px);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(10px);
+}
+
+.auth-card {
+  max-width: 480px;
+  padding: 32px;
+}
+
+.auth-card h1,
+.content-card h1,
+.list-card h2 {
+  margin-top: 0;
+  color: var(--color-ink);
+}
+
+.auth-card p,
+.content-card p,
+.list-card p,
+.empty-state,
+.helper-text {
+  color: var(--color-muted);
+}
+
+.form-grid {
+  display: grid;
+  gap: 18px;
+}
+
+.field-group {
+  display: grid;
+  gap: 8px;
+}
+
+.field-group label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.field-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(22, 48, 71, 0.16);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.field-group input:focus {
+  outline: 2px solid rgba(181, 98, 46, 0.28);
+  border-color: var(--color-accent);
+}
+
+.button-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.button,
+.button-secondary,
+.step-checkbox input {
+  cursor: pointer;
+}
+
+.button,
+.button-secondary {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 20px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button {
+  background: linear-gradient(135deg, #14324b, #25547d);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(20, 50, 75, 0.22);
+}
+
+.button:hover,
+.button-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.button-secondary {
+  background: rgba(22, 48, 71, 0.08);
+  color: var(--color-ink);
+}
+
+.button:disabled,
+.button-secondary:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.auth-links {
+  margin-top: 22px;
+  color: var(--color-muted);
+}
+
+.auth-links a {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  gap: 22px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.layout-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 24px 26px;
+}
+
+.layout-brand {
+  display: grid;
+  gap: 6px;
+}
+
+.brand-tag {
+  width: fit-content;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(181, 98, 46, 0.12);
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.layout-header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+}
+
+.layout-meta {
+  display: grid;
+  justify-items: end;
+  gap: 10px;
+  color: var(--color-muted);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+}
+
+.content-card,
+.list-card {
+  padding: 28px;
+}
+
+.roadmap-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.roadmap-list-item,
+.step-item {
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.roadmap-list-item a {
+  display: block;
+  padding: 18px 20px;
+}
+
+.roadmap-list-item h3 {
+  margin: 0 0 8px;
+  color: var(--color-ink);
+}
+
+.roadmap-list-item span {
+  color: var(--color-muted);
+  font-size: 0.94rem;
+}
+
+.status-banner {
+  margin: 14px 0 0;
+  padding: 13px 16px;
+  border-radius: 16px;
+  font-size: 0.95rem;
+}
+
+.status-banner.error {
+  background: rgba(172, 44, 44, 0.1);
+  color: #8b2323;
+}
+
+.status-banner.success {
+  background: rgba(29, 125, 85, 0.12);
+  color: var(--color-success);
+}
+
+.roadmap-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  align-items: flex-start;
+}
+
+.roadmap-header h1 {
+  margin-bottom: 8px;
+}
+
+.roadmap-back {
+  display: inline-flex;
+  margin-bottom: 18px;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.step-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.step-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+}
+
+.step-checkbox {
+  display: grid;
+  place-items: center;
+}
+
+.step-checkbox input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--color-accent);
+}
+
+.step-content {
+  display: grid;
+  gap: 6px;
+}
+
+.step-content strong {
+  font-size: 1rem;
+}
+
+.step-content span {
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.step-content.completed strong {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+
+.loader {
+  padding: 28px;
+  text-align: center;
+  color: var(--color-muted);
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .layout-header,
+  .roadmap-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .layout-meta {
+    justify-items: start;
+  }
+}
